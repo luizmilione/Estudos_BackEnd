@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos da Loja</title>
+    <style>
+        /* Estilos básicos para a tabela */
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { width: 60%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h1>Esses são os produtos da loja</h1>
+    
+    <div id="container-produtos">
+        <p>Carregando produtos...</p>
+    </div>
+
+    <script>
+        // 1. URL da sua API no Express
+        const API_URL = '/getProdutos';
+
+        // 2. Elemento HTML onde a tabela será renderizada
+        const container = document.getElementById('container-produtos');
+
+        /**
+         * Função assíncrona para buscar os dados e renderizar a tabela
+         */
+        async function buscarEExibirProdutos() {
+            try {
+                // Requisição usando a API Fetch
+                const response = await fetch(API_URL);
+
+                // Verifica se a resposta foi bem-sucedida (status 200-299)
+                if (!response.ok) {
+                    throw new Error(`Erro de rede ou servidor. Status: ${response.status}`);
+                }
+
+                // Converte a resposta JSON em um Array de objetos JavaScript
+                const produtos = await response.json();
+
+                // 3. Verifica se o array tem dados
+                if (!Array.isArray(produtos) || produtos.length === 0) {
+                    container.innerHTML = '<p>Nenhum produto encontrado.</p>';
+                    return;
+                }
+
+                // 4. Cria a estrutura da tabela
+                let htmlTabela = '<table>';
+                
+                // Cabeçalho da tabela
+                htmlTabela += '<thead><tr><th>ID</th><th>Nome</th><th>Preço</th></tr></thead>';
+                
+                // Corpo da tabela: Itera sobre o array de produtos
+                htmlTabela += '<tbody>';
+                // Para cada 'produto' no array, crie uma linha (tr)
+                produtos.forEach(produto => {
+                    htmlTabela += `
+                        <tr>
+                            <td>${produto.id}</td>
+                            <td>${produto.nome}</td>
+                            <td>R$ ${produto.preco}</td>
+                        </tr>
+                    `;
+                });
+                htmlTabela += '</tbody>';
+                htmlTabela += '</table>';
+
+                // 5. Insere a tabela no container HTML
+                container.innerHTML = htmlTabela;
+
+            } catch (error) {
+                console.error("Houve um problema com a operação fetch:", error);
+                container.innerHTML = `<p style="color: red;">Falha ao carregar os produtos: ${error.message}</p>`;
+            }
+        }
+
+        // Executa a função quando o script é carregado
+        buscarEExibirProdutos();
+    </script>
+</body>
+</html>

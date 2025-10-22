@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site</title>
+</head>
+<body>
+    <h1>Formulário de cadastro</h1>
+    <form action="/formulario" method="post">
+        <label for="Nome">Nome:</label>
+        <input type="text" id="nome" name="nome" required>
+        <br>
+        <label for="email">Email:</label>
+        <input type="text" id="email" name="email" required>
+        <button type="submit">Enviar</button>
+    </form>
+    <h1>Já é cadastrado? Ache pelo nome</h1>
+    <form action="/usuarios" method="post">
+            <label for="Nome">Nome:</label>
+            <input type="text" id="nome" name="nome" required>
+            <button type="submit">Enviar</button>
+    </form>
+    <h1>Cadastro de produtos</h1>
+    <form action="/postProdutos" method="post">
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" name="nome" required>
+        <br>
+        <label for="email">Preço:</label>
+        <input type="number" id="preco" name="preco" required>
+        <button type="submit">Enviar</button>
+    </form>
+</body>
+</html>
